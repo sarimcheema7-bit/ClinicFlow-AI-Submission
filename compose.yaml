@@ -1,0 +1,33 @@
+name: clinicflow-university
+services:
+  mongo:
+    image: mongo:7
+    volumes: [data:/data/db]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      retries: 20
+  mail:
+    image: axllent/mailpit:latest
+    ports: ["127.0.0.1:18025:8025", "127.0.0.1:11025:1025"]
+  app:
+    build: .
+    ports: ["127.0.0.1:14100:4100"]
+    environment:
+      SECRET: ${SECRET:?run node setup.js}
+      DEMO: ${DEMO:-false}
+      MONGO: mongodb://mongo/clinicflow_university
+      SMTP: mail
+      N8N: ${N8N:-}
+      HOOK_SECRET: ${HOOK_SECRET}
+      AI_KEY: ${AI_KEY:-}
+      CHAT_TOKEN: ${CHAT_TOKEN:-}
+      CHAT_WIDGET: ${CHAT_WIDGET:-}
+      CHAT_ACCOUNT: ${CHAT_ACCOUNT:-1}
+    depends_on:
+      mongo:
+        condition: service_healthy
+      mail:
+        condition: service_started
+volumes:
+  data:

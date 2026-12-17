@@ -1,0 +1,450 @@
+.plan-title,
+.record {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.plan-title :is(h1, h2, h3, p),
+.record h3 {
+  margin: 0;
+}
+.plan-title p,
+.record h3 {
+  margin-block: 6px;
+}
+.plan-title svg,
+.lookup svg,
+.passport svg {
+  width: 17px;
+  height: 17px;
+}
+.plan-layout {
+  display: grid;
+  grid-template-columns: minmax(235px, 30%) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.planner section,
+.passport section {
+  margin: 0 0 16px;
+  padding: 21px;
+  min-width: 0;
+}
+.plan-controls select,
+.plan-controls input,
+.lookup input {
+  width: 100%;
+}
+.plan-controls p {
+  font-size: 13px;
+  margin-top: 8px;
+}
+.plan-controls label {
+  margin: 20px 0 0;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 14px;
+}
+.plan-controls span {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  align-items: center;
+}
+.plan-controls strong {
+  padding: 3px 10px;
+  background: #862b4a;
+  color: white;
+  border-radius: 8px;
+}
+.plan-controls input {
+  padding: 0;
+  margin-top: 11px;
+  accent-color: var(--wine);
+  cursor: pointer;
+}
+.plan-summary,
+.passport .plan-summary {
+  background:
+    radial-gradient(ellipse at top right, #b15664, transparent 65%),
+    linear-gradient(120deg, #57182f, #862645);
+  color: white;
+  border-radius: 21px;
+  padding: 24px;
+  margin-bottom: 16px;
+}
+.plan-summary :is(small, p) {
+  color: #fff5ed;
+}
+.plan-summary strong,
+.plan-metrics strong {
+  font-size: clamp(24px, 2.5vw, 38px);
+  letter-spacing: -0.04em;
+  display: block;
+}
+.plan-summary div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+}
+.plan-summary p {
+  border-top: 1px solid #ffffff40;
+  margin: 15px 0 0;
+  padding-top: 12px;
+}
+.plan-summary button {
+  margin-top: 12px;
+}
+.plan-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.plan-metrics strong {
+  font-size: clamp(17px, 1.8vw, 25px);
+}
+.plan-metrics svg {
+  width: 19px;
+}
+.plan-chart {
+  height: 148px;
+  display: flex;
+  gap: 4px;
+  align-items: end;
+  border-bottom: 1px solid #a3738660;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 36px,
+    #a3738620 36px 37px
+  );
+  margin: 8px 0;
+}
+.plan-chart div {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  gap: 2%;
+  min-width: 0;
+}
+.plan-chart i {
+  width: 39%;
+  max-width: 30px;
+  min-height: 2px;
+  border-radius: 5px 5px 0 0;
+  transition: height 0.15s;
+}
+.plan-key {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.plan-key span:before {
+  display: inline-block;
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-inline-end: 6px;
+}
+.plan-chart i:first-child,
+.plan-key span:first-child:before {
+  background: #df9e91;
+}
+.plan-chart i:last-child,
+.plan-key span:last-child:before {
+  background: #852243;
+}
+.night .plan-chart i:last-child,
+.night .plan-key span:last-child:before {
+  background: #ff649b;
+}
+.plan-table {
+  overflow: auto;
+  max-height: 310px;
+}
+.plan-table table {
+  width: 100%;
+  text-align: start;
+  font-size: 13px;
+}
+.plan-table :is(td, th) {
+  text-align: start;
+  padding: 6px;
+  border-bottom: 1px solid #98697833;
+}
+.planner summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.planner details p {
+  margin-top: 12px;
+}
+.lookup {
+  border: none;
+  border-radius: 22px;
+  background: #fff8f5;
+  color: var(--ink);
+  width: min(92vw, 530px);
+  padding: 22px;
+  max-height: 76dvh;
+}
+.night .lookup {
+  background: #35242b;
+}
+.lookup::backdrop {
+  background: #1e091977;
+  backdrop-filter: blur(4px);
+}
+.lookup .hit {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  background: none;
+  color: inherit;
+  text-align: start;
+  border-radius: 9px;
+  overflow-wrap: anywhere;
+}
+.lookup .hit:hover {
+  background: #af567222;
+}
+.lookup input {
+  margin-bottom: 12px;
+}
+.passport select {
+  max-width: 100%;
+}
+.record {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 940px) {
+  .plan-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .planner .plan-metrics section {
+    padding: 12px;
+  }
+  .plan-metrics {
+    gap: 6px;
+  }
+  .plan-controls label {
+    margin-top: 10px;
+  }
+  .plan-controls input {
+    margin-top: 5px;
+  }
+  .plan-summary {
+    padding: 18px;
+  }
+}
+@media (max-width: 480px) {
+  .planner .plan-metrics section {
+    padding: 9px;
+  }
+  .plan-metrics small {
+    font-size: 11px;
+  }
+  .planner section {
+    padding: 15px;
+  }
+}
+.portal .price-filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.portal .price-filters > * {
+  width: 100%;
+  font-size: 14px;
+}
+.portal .specialties {
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+}
+.portal .specialties button {
+  overflow-wrap: anywhere;
+}
+.portal .switch-lang {
+  font-size: 15px;
+}
+[dir="rtl"] .portal .brand {
+  direction: ltr;
+  font-family: system-ui;
+}
+[dir="rtl"] .portal :is(h1, h2, h3, em, button) {
+  font-family: inherit;
+  letter-spacing: normal;
+  line-height: 1.85;
+}
+[dir="rtl"] .portal h1 {
+  font-size: clamp(33px, 3.7vw, 58px);
+}
+[dir="rtl"] .portal .consult {
+  right: auto;
+  left: 0;
+  transform: scaleX(-1);
+}
+[dir="rtl"] .portal .finder > div + div {
+  border-left: none;
+  border-inline-start: 1px solid var(--edge);
+}
+[dir="rtl"] .portal .finder input[type="date"] {
+  direction: ltr;
+}
+[dir="rtl"] .portal .dismiss {
+  right: auto;
+  left: 16px;
+}
+[dir="rtl"] .portal .sheet h2 {
+  margin: 0 0 15px 38px;
+}
+[dir="rtl"] .plan-title h1,
+[dir="rtl"] .plan-title h3,
+[dir="rtl"] .plan-results h3 {
+  line-height: 1.9;
+  letter-spacing: normal;
+}
+@media (max-width: 960px) {
+  .portal .specialties {
+    grid-template-columns: repeat(min(3, var(--count)), minmax(0, 1fr));
+  }
+}
+@media (max-width: 720px) {
+  .portal .account .soft {
+    padding: 6px;
+  }
+  .portal .account button:last-child svg {
+    display: none;
+  }
+  .portal .brand small {
+    display: none;
+  }
+  .portal .account button:last-child {
+    padding: 9px 11px;
+  }
+  [dir="rtl"] .portal .finder > div + div {
+    border-inline-start: none;
+  }
+}
+@media (max-width: 360px) {
+  .portal .account .soft[aria-label="Ask ClinicFlow"] {
+    display: none;
+  }
+  .portal .brand {
+    font-size: 15px;
+  }
+}
+
+.outlook {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  margin: 16px 0;
+}
+.outlook h3,
+.sensitivity h3 {
+  margin: 0 0 4px;
+}
+.forecast,
+.teams {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 12px;
+}
+.forecast button,
+.teams button {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 2px;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  white-space: normal;
+  border: 1px solid transparent;
+}
+.forecast button:hover,
+.teams button:hover {
+  border-color: currentColor;
+}
+.forecast button[aria-pressed="true"],
+.teams button[aria-pressed="true"] {
+  background: #731d3c;
+  color: white;
+}
+.forecast span {
+  height: 46px;
+  width: 55%;
+  background: #bb84873d;
+  display: flex;
+  align-items: end;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.forecast i {
+  width: 100%;
+  background: linear-gradient(#dc8c89, #a33b5d);
+  border-radius: 5px;
+}
+.forecast button[aria-pressed="true"] i {
+  background: #ffcebe;
+}
+.peak {
+  padding: 18px;
+  border-radius: 17px;
+  background:
+    radial-gradient(ellipse at top right, #aa5060, transparent 75%), #53152f;
+  color: white;
+}
+.peak h2 {
+  margin: 8px 0;
+  font-size: 32px;
+  text-align: match-parent;
+}
+.peak p,
+.peak small,
+.teams button[aria-pressed="true"] small {
+  color: inherit;
+  opacity: 1;
+}
+.peak .soft {
+  color: #53152f;
+  background: #fff4ee;
+}
+.teams {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin-bottom: 10px;
+}
+.teams button {
+  background: #ab637219;
+}
+.teams small {
+  font-size: 11px;
+}
+@media (max-width: 850px) {
+  .outlook {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .teams {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .forecast button {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shell * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

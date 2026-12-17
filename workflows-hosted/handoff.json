@@ -1,0 +1,58 @@
+{
+  "name": "ClinicFlow • handoff",
+  "nodes": [
+    {
+      "name": "Clinic event",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "webhookId": "clinic-handoff",
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "clinic-handoff",
+        "responseMode": "lastNode",
+        "responseData": "firstEntryJson"
+      }
+    },
+    {
+      "name": "Dispatch handoff",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        280,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://example.invalid/internal/dispatch",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ { token: $json.body.token } }}",
+        "options": {
+          "timeout": 12000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Clinic event": {
+      "main": [
+        [
+          {
+            "node": "Dispatch handoff",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

@@ -1,0 +1,78 @@
+name: clinicflow-university-services
+x-chat: &chat
+  image: ${CHAT_IMAGE:?set reviewed Chatwoot release}
+  env_file: ./chat.env
+  environment:
+    RAILS_ENV: production
+    NODE_ENV: production
+    INSTALLATION_ENV: docker
+    FRONTEND_URL: https://${CHAT_HOST:?required}
+    POSTGRES_HOST: database
+    POSTGRES_DATABASE: chatwoot
+    POSTGRES_USERNAME: chatwoot
+    POSTGRES_PASSWORD: ${DB_PASSWORD:?required}
+    REDIS_URL: redis://cache:6379
+    ACTIVE_STORAGE_SERVICE: local
+    ENABLE_ACCOUNT_SIGNUP: "false"
+    ENABLE_TELEMETRY: "false"
+  volumes: [uploads:/app/storage]
+  depends_on:
+    database: {condition: service_healthy}
+    cache: {condition: service_healthy}
+services:
+  database:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: chatwoot
+      POSTGRES_USER: chatwoot
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?required}
+    volumes: [postgres:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "chatwoot"]
+      interval: 5s
+      retries: 20
+  cache:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    volumes: [redis:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 15
+  prepare:
+    <<: *chat
+    command: bundle exec rails db:chatwoot_prepare
+    profiles: [setup]
+  chat:
+    <<: *chat
+    restart: unless-stopped
+    entrypoint: docker/entrypoints/rails.sh
+    command: bundle exec rails s -p 3000 -b 0.0.0.0
+    ports: ["127.0.0.1:3300:3000"]
+  worker:
+    <<: *chat
+    restart: unless-stopped
+    command: bundle exec sidekiq -C config/sidekiq.yml
+  automation:
+    image: ${N8N_IMAGE:?set reviewed n8n release}
+    restart: unless-stopped
+    environment:
+      N8N_HOST: ${FLOW_HOST:?required}
+      N8N_PROTOCOL: https
+      WEBHOOK_URL: https://${FLOW_HOST}/
+      N8N_EDITOR_BASE_URL: https://${FLOW_HOST}/
+      N8N_ENCRYPTION_KEY: ${FLOW_KEY:?required}
+      N8N_PROXY_HOPS: 1
+      GENERIC_TIMEZONE: Asia/Karachi
+      EXECUTIONS_DATA_SAVE_ON_SUCCESS: none
+      EXECUTIONS_DATA_SAVE_ON_ERROR: none
+      N8N_DIAGNOSTICS_ENABLED: "false"
+    ports: ["127.0.0.1:5678:5678"]
+    volumes: [flows:/home/node/.n8n]
+volumes:
+  flows:
+  uploads:
+  postgres:
+  redis:

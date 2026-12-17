@@ -1,0 +1,768 @@
+.portal {
+  --base: #fff;
+  --edge: #e8e3e4;
+  --tint: #faf0ed;
+  --accent: #902549;
+  --ink: #291e28;
+  --muted: #665c62;
+  min-height: 100vh;
+  background: var(--base);
+  color: var(--ink);
+  padding-bottom: 70px;
+}
+.night .portal {
+  --base: #21181f;
+  --edge: #57424e;
+  --tint: #392630;
+  --accent: #ffacc0;
+  --ink: #fff6f3;
+  --muted: #deccd2;
+}
+.portal .wrap {
+  width: min(91%, 1280px);
+  margin-inline: auto;
+}
+.portal .topbar,
+.portal .links,
+.portal .account,
+.portal .place,
+.portal .hours,
+.portal .finder > div,
+.portal .heading,
+.portal .bottom {
+  display: flex;
+  align-items: center;
+}
+.portal .topbar,
+.portal .heading,
+.portal .bottom {
+  justify-content: space-between;
+}
+.portal .topbar {
+  height: 92px;
+}
+.portal .brand {
+  font-size: 23px;
+  gap: 6px;
+}
+.portal .links {
+  gap: clamp(4px, 2vw, 34px);
+}
+.portal .links button,
+.portal .heading button,
+.portal .bottom button,
+.portal .account .soft {
+  background: none;
+  color: inherit;
+  padding: 9px;
+  font-weight: 550;
+}
+.portal .links button:hover,
+.portal .heading button:hover,
+.portal .bottom button:hover {
+  box-shadow: none;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.portal .account {
+  gap: 16px;
+}
+.portal .account button:last-child {
+  padding: 12px 23px;
+}
+.portal button svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.portal .cover {
+  position: relative;
+  border-radius: 32px;
+  overflow: hidden;
+  background: var(--tint);
+  padding: clamp(45px, 4.6vw, 74px) 5% 38px;
+  isolation: isolate;
+}
+.portal .consult {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 62%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 59% 32%;
+  mask-image: linear-gradient(90deg, transparent, #000 49%);
+  z-index: -1;
+}
+.portal .place {
+  font-size: 14px;
+  color: var(--accent);
+  font-weight: 650;
+  gap: 6px;
+}
+.portal .place svg,
+.portal .hours svg {
+  width: 17px;
+  height: 17px;
+}
+.portal h1 {
+  font-size: clamp(54px, 5.7vw, 84px);
+  line-height: 1.02;
+  letter-spacing: -0.062em;
+  margin: 23px 0 20px;
+  font-weight: 650;
+}
+.portal em {
+  background: none;
+  padding: 0;
+  font-style: italic;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  color: var(--accent);
+  font-size: 1.06em;
+}
+.portal .copy p {
+  font-size: clamp(16px, 1.28vw, 19px);
+  max-width: min(410px, 46%);
+  line-height: 1.55;
+}
+.portal .finder {
+  display: flex;
+  align-items: center;
+  background: var(--base);
+  border-radius: 18px;
+  box-shadow: 0 8px 30px #54273514;
+  border: 1px solid var(--edge);
+  padding: 10px;
+  margin: 34px 0 18px;
+  max-width: 680px;
+  gap: 0;
+}
+.portal .finder > div {
+  flex: 1;
+  min-width: 0;
+  padding: 0 12px;
+  gap: 10px;
+}
+.portal .finder > div + div {
+  border-left: 1px solid var(--edge);
+  flex: 0.85;
+}
+.portal .finder svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: var(--accent);
+}
+.portal .finder input {
+  width: 100%;
+  padding: 8px 0;
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 15px;
+  border-radius: 3px;
+}
+.portal .finder input::placeholder {
+  color: var(--muted);
+}
+.portal .finder button {
+  border-radius: 12px;
+  padding: 16px 21px;
+  gap: 13px;
+}
+.portal .finder button svg {
+  color: white;
+}
+.portal .hours {
+  gap: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.portal .hours i {
+  width: 3px;
+  height: 3px;
+  border-radius: 5px;
+  background: currentColor;
+}
+.portal .browse {
+  padding-top: 44px;
+}
+.portal .heading {
+  margin-bottom: 18px;
+}
+.portal h2 {
+  font-size: clamp(24px, 2.2vw, 32px);
+  font-weight: 650;
+}
+.portal .heading h2 {
+  margin: 0;
+}
+.portal .heading button {
+  color: var(--accent);
+}
+.portal .specialties,
+.portal .services {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+}
+.portal .specialties button,
+.portal .services button {
+  background: var(--base);
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  color: inherit;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px 5px;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  transition: all 0.2s;
+}
+.portal .specialties button:hover,
+.portal .services button:hover {
+  transform: translateY(-3px);
+  filter: none;
+  box-shadow: 0 10px 28px #69243e12;
+  border-color: var(--accent);
+}
+.portal .specialties b {
+  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+}
+.portal .specialties svg {
+  width: 28px;
+  height: 28px;
+  stroke-width: 1.65;
+}
+.portal .services {
+  grid-template-columns: repeat(3, 1fr);
+  margin-block: 36px;
+}
+.portal .services button {
+  flex-direction: row;
+  text-align: left;
+  padding: 24px;
+  justify-content: start;
+  background: var(--tint);
+  border: none;
+}
+.portal .services svg {
+  color: var(--accent);
+  width: 23px;
+  height: 23px;
+}
+.portal .services svg:last-child {
+  margin-left: auto;
+  width: 16px;
+}
+.portal .services small {
+  margin-top: 4px;
+  font-size: 14px;
+}
+.portal .bottom {
+  padding-top: 24px;
+  border-top: 1px solid var(--edge);
+}
+
+.portal dialog {
+  border: none;
+  background: var(--base);
+  color: inherit;
+  border-radius: 24px;
+  padding: 0;
+  width: min(94%, 490px);
+  max-height: 90dvh;
+}
+.portal dialog[aria-label="search"] {
+  width: min(94%, 750px);
+}
+.portal dialog::backdrop {
+  background: #22101c70;
+  backdrop-filter: blur(5px);
+}
+.portal .sheet {
+  padding: 36px;
+}
+.portal .dismiss {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 10px;
+}
+.portal .sheet h2 {
+  margin-right: 32px;
+}
+.portal .sheet section {
+  box-shadow: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  backdrop-filter: none;
+  border: 0;
+}
+.portal .provider {
+  padding: 16px 0;
+  border-top: 1px solid var(--edge);
+}
+.portal .provider button {
+  margin: 3px;
+}
+.portal .notice,
+.portal [role="alert"] {
+  background: var(--tint);
+  padding: 14px;
+  border-radius: 14px;
+  color: var(--accent);
+}
+body:has(.portal dialog[open]) {
+  overflow: hidden;
+}
+@media (max-width: 960px) {
+  .portal .links {
+    display: none;
+  }
+  .portal .specialties {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .portal .services {
+    grid-template-columns: 1fr;
+  }
+  .portal .cover {
+    padding-inline: 4%;
+  }
+  .portal .consult {
+    width: 58%;
+    mask-image: linear-gradient(90deg, transparent, #000 48%);
+  }
+  .portal .finder {
+    max-width: 590px;
+  }
+}
+@media (max-width: 720px) {
+  .portal .topbar {
+    height: 72px;
+  }
+  .portal .brand {
+    font-size: 19px;
+    gap: 3px;
+  }
+  .portal .brand img {
+    width: 34px;
+    height: 34px;
+  }
+  .portal .account {
+    gap: 4px;
+  }
+  .portal .account button:last-child {
+    padding: 10px 14px;
+  }
+  .portal .cover {
+    border-radius: 22px;
+    padding: 25px 20px 19px;
+  }
+  .portal .consult {
+    width: 100%;
+    height: clamp(305px, 73vw, 395px);
+    object-position: 65% 28%;
+    mask-image: linear-gradient(0deg, transparent 0%, #000 42%);
+  }
+  .portal .copy {
+    padding-top: clamp(210px, 51vw, 285px);
+  }
+  .portal .place {
+    display: inline-flex;
+    background: var(--base);
+    padding: 6px 10px;
+    font-size: 12px;
+    border-radius: 20px;
+  }
+  .portal h1 {
+    font-size: clamp(38px, 11vw, 56px);
+    margin: 14px 0;
+  }
+  .portal .copy p {
+    max-width: 95%;
+    font-size: 15px;
+  }
+  .portal .finder {
+    margin: 20px 0 14px;
+    display: grid;
+    grid-template-columns: 100%;
+    gap: 6px;
+  }
+  .portal .finder > div + div {
+    border-left: 0;
+    border-top: 1px solid var(--edge);
+  }
+  .portal .finder input {
+    font-size: 16px;
+  }
+  .portal .hours {
+    font-size: 11px;
+    gap: 6px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .portal .browse {
+    padding-top: 28px;
+  }
+  .portal .heading {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .portal .heading h2 {
+    font-size: 21px;
+  }
+  .portal .heading button {
+    font-size: 12px;
+    padding: 4px;
+    gap: 4px;
+  }
+  .portal .specialties {
+    gap: 8px;
+  }
+  .portal .specialties button {
+    font-size: 13px;
+    gap: 10px;
+    padding: 14px 0;
+  }
+  .portal .specialties b {
+    width: 44px;
+    height: 44px;
+  }
+  .portal .sheet {
+    padding: 26px 18px;
+  }
+}
+@media (max-width: 380px) {
+  .portal .account .soft {
+    padding: 5px;
+  }
+  .portal .account button:last-child {
+    padding: 9px;
+  }
+  .portal .brand {
+    font-size: 16px;
+  }
+  .portal .brand small {
+    display: none;
+  }
+}
+
+/* Profile and reports */
+.cap {
+  text-transform: capitalize;
+}
+.profile-form {
+  display: grid;
+  gap: 14px;
+  max-width: 460px;
+}
+.profile-form label {
+  display: grid;
+  gap: 6px;
+}
+.profile-form fieldset {
+  display: grid;
+  gap: 12px;
+  border: 1px solid rgba(113, 23, 51, 0.18);
+  border-radius: 12px;
+  padding: 14px 16px 16px;
+}
+.profile-form legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 6px;
+}
+.profile-form legend svg {
+  width: 16px;
+}
+.error-text {
+  color: #b42318;
+}
+.night .error-text {
+  color: #ff8a80;
+}
+.report-table {
+  margin-top: 22px;
+  overflow-x: auto;
+}
+.report-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.report-table th,
+.report-table td {
+  padding: 9px 10px;
+  text-align: left;
+  border-bottom: 1px solid rgba(113, 23, 51, 0.12);
+  white-space: nowrap;
+}
+.report-table thead th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+}
+.night .report-table th,
+.night .report-table td {
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+@media (max-width: 720px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---------- Dec 2026 features ---------- */
+/* Urdu mode: right-to-left with a Nastaliq font; large-text mode. */
+html[lang="ur"] body {
+  font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting",
+    system-ui, sans-serif;
+  line-height: 1.9;
+}
+html[lang="ur"] input,
+html[lang="ur"] select,
+html[lang="ur"] textarea {
+  font-family: inherit;
+}
+html[dir="rtl"] .visit svg:last-child {
+  transform: scaleX(-1);
+}
+html.large .shell,
+html.large .verify {
+  zoom: 1.18;
+}
+/* Offline banner */
+.offline {
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fff1d5;
+  color: #6b4300;
+  font-weight: 600;
+}
+.offline.off {
+  background: #3a2a10;
+  color: #ffe2a8;
+}
+/* Prescriptions */
+.rx {
+  margin-top: 18px;
+  display: grid;
+  gap: 10px;
+}
+.rx > label,
+.rx-form > b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.rx article {
+  border: 1px solid #8b244633;
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: #ffffff8c;
+  color: var(--ink);
+}
+.night .rx article {
+  background: #ffffff10;
+}
+.rx article.revoked {
+  opacity: 0.6;
+}
+.rx ul {
+  margin: 6px 0;
+  padding-inline-start: 18px;
+}
+.rx .row {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rx .row a,
+.rx .row button {
+  margin: 0;
+  font-size: 13px;
+}
+.rx-form {
+  display: grid;
+  gap: 8px;
+}
+/* Two columns: the form sits in the narrow visit panel. */
+.rx-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed #8b244633;
+}
+.rx-row input:first-child {
+  grid-column: 1 / -1;
+}
+.rx-form textarea,
+.feedback textarea {
+  min-height: 60px;
+  border-radius: 10px;
+  padding: 8px;
+  font: inherit;
+}
+/* Feedback */
+.feedback {
+  margin-top: 16px;
+  display: grid;
+  gap: 8px;
+}
+.stars {
+  display: flex;
+  gap: 4px;
+}
+.stars button {
+  background: transparent;
+  color: #c9a3a8;
+  padding: 4px;
+  box-shadow: none;
+}
+.stars button.on {
+  color: #e2a300;
+}
+.stars button.on svg {
+  fill: currentColor;
+}
+.positive {
+  background: #dcf8eb;
+  color: #086554;
+}
+.neutral {
+  background: #edf1f6;
+  color: #425571;
+}
+.negative {
+  background: #fce2e2;
+  color: #922;
+}
+.comment {
+  border-bottom: 1px solid #8b24461a;
+  padding: 8px 0;
+}
+.comment em {
+  margin-inline-start: 6px;
+}
+/* Family members */
+.family {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+}
+.family .row {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.family input[name="born"] {
+  width: 110px;
+}
+/* Peak-hours heatmap */
+.heatmap {
+  display: grid;
+  grid-template-columns: 38px repeat(var(--cols), minmax(14px, 1fr));
+  gap: 3px;
+  margin-top: 10px;
+  font-size: 11px;
+}
+.heatmap i {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 4px;
+  background: var(--wine);
+}
+.heatmap .h {
+  text-align: start;
+  color: var(--muted);
+}
+.heatmap .d {
+  color: var(--muted);
+  align-self: center;
+}
+/* Waiting-room call overlay */
+.calling {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: #3c0b1ef2;
+  color: white;
+  animation: call 12s forwards;
+  pointer-events: none;
+}
+.calling h1 {
+  font-size: clamp(80px, 18vw, 220px);
+  margin: 0;
+  letter-spacing: 2px;
+}
+.calling b {
+  font-size: clamp(22px, 4vw, 44px);
+}
+@keyframes call {
+  0%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+/* Public prescription check */
+.verify {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px 18px 60px;
+  font-family: system-ui, sans-serif;
+}
+.verify h1 {
+  font-size: 22px;
+}
+.verify section {
+  border-radius: 16px;
+  padding: 20px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+.verify section > svg {
+  width: 48px;
+  height: 48px;
+}
+.verify .genuine {
+  border-top: 8px solid #0a8a63;
+}
+.verify .genuine > svg {
+  color: #0a8a63;
+}
+.verify .fake {
+  border-top: 8px solid #b3261e;
+}
+.verify .fake > svg {
+  color: #b3261e;
+}
+.verify table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+}
+.verify th,
+.verify td {
+  text-align: start;
+  padding: 6px;
+  border-bottom: 1px solid #eee;
+}
+html[dir="rtl"] .facts {
+  text-align: right;
+}

@@ -1,0 +1,12 @@
+{$CHAT_HOST} {
+  reverse_proxy 127.0.0.1:3300
+}
+{$FLOW_HOST} {
+  @hooks path /webhook/clinic-*
+  handle @hooks {
+    reverse_proxy 127.0.0.1:5678
+  }
+  handle {
+    respond 404
+  }
+}

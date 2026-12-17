@@ -26,3 +26,9 @@ Run `npm test`, `npm run build`, `npm run evaluate` and `node holdout.mjs`. For 
 [Original evaluation](docs/EVALUATION.md) · [Fresh examples](docs/HOLDOUT.md) · [Regression results](docs/RETEST.md)
 
 The local application uses an intent classifier and a mail sink. External AI, n8n and Chatwoot are optional integrations. Avoid real medical data. This repository is a standalone source snapshot, separate from the deployment history.
+
+## Video and thumbnail
+
+[Download the captioned walkthrough](https://raw.githubusercontent.com/sarimcheema7-bit/ClinicFlow-AI-Submission/main/media/ClinicFlow-Walkthrough.mp4)
+
+![ClinicFlow AI staffing simulation](media/ClinicFlow-Thumbnail.png)
